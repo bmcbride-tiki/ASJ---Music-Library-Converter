@@ -1,0 +1,9 @@
+# Add these with:  crontab -e
+# Replace /opt/music-sync with the folder you copied the server/ files into.
+
+# Every 30 minutes: file finished downloads, update Lidarr, rebuild Jellyfin playlists.
+# flock stops a second copy starting if a run takes longer than 30 minutes.
+*/30 * * * * cd /opt/music-sync && flock -n /tmp/slsk-organize.lock python3 slsk_organize.py >> organize.log 2>&1
+
+# After every boot (3 minutes later, so the VPN and slskd are up): resume downloading.
+@reboot sleep 180 && /opt/music-sync/resume-fetch.sh

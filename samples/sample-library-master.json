@@ -1,0 +1,58 @@
+[
+ {
+  "artist": "Fleetwood Mac",
+  "title": "Go Your Own Way",
+  "album": "Rumours",
+  "duration": 218,
+  "playlist": "Sample Road Trip"
+ },
+ {
+  "artist": "Tom Petty",
+  "title": "Runnin' Down a Dream",
+  "album": "Full Moon Fever",
+  "duration": 263,
+  "playlist": "Sample Road Trip"
+ },
+ {
+  "artist": "Creedence Clearwater Revival",
+  "title": "Up Around the Bend",
+  "album": "Cosmo's Factory",
+  "duration": 162,
+  "playlist": "Sample Road Trip"
+ },
+ {
+  "artist": "The Doobie Brothers",
+  "title": "Long Train Runnin'",
+  "album": "The Captain and Me",
+  "duration": 207,
+  "playlist": "Sample Road Trip"
+ },
+ {
+  "artist": "Bruce Springsteen",
+  "title": "Born to Run",
+  "album": "Born to Run",
+  "duration": 270,
+  "playlist": "Sample Road Trip"
+ },
+ {
+  "artist": "Norah Jones",
+  "title": "Don't Know Why",
+  "album": "Come Away with Me",
+  "duration": 186,
+  "playlist": "Sample Sunday Morning"
+ },
+ {
+  "artist": "Jack Johnson",
+  "title": "Banana Pancakes",
+  "album": "In Between Dreams",
+  "duration": 192,
+  "playlist": "Sample Sunday Morning"
+ },
+ {
+  "artist": "Bill Withers",
+  "title": "Lovely Day",
+  "album": "Menagerie",
+  "duration": 254,
+  "playlist": "Sample Sunday Morning"
+ }
+]

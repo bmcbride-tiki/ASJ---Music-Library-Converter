@@ -1,0 +1,40 @@
+# slskd (Soulseek client with a web UI + API) behind a Gluetun VPN container.
+# Add under "services:" in your docker-compose.yml. Everything in <ANGLE BRACKETS> is yours to fill in.
+#
+# Notes
+#  * network_mode "service:gluetun" sends ALL slskd traffic through the VPN. Publish slskd's
+#    web port (5030) on the gluetun service, not here.
+#  * SLSKD_DOWNLOADS_DIR is where finished files land. Pointing it inside your music library
+#    (e.g. <library>/Soulseek) keeps moves fast (same disk). slsk_organize.py moves them out.
+#  * The incomplete folder must exist before slskd starts or slskd refuses to start.
+#  * Most VPNs forward only one incoming port. If it is used by a torrent client, slskd can't
+#    accept incoming connections and some transfers will time out - slsk_fetch.py retries
+#    those with other peers automatically.
+
+  slskd:
+    image: slskd/slskd:latest
+    container_name: slskd
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment:
+      - TZ=<YOUR_TIMEZONE e.g. America/Edmonton>
+      - SLSKD_REMOTE_CONFIGURATION=true
+      - SLSKD_USERNAME=<WEB_UI_USERNAME>
+      - SLSKD_PASSWORD=<WEB_UI_PASSWORD>
+      - SLSKD_SLSK_USERNAME=<SOULSEEK_NETWORK_USERNAME>
+      - SLSKD_SLSK_PASSWORD=<SOULSEEK_NETWORK_PASSWORD>
+      - SLSKD_DOWNLOADS_DIR=/music/Soulseek
+      - SLSKD_INCOMPLETE_DIR=/downloads/soulseek/incomplete
+      - SLSKD_SHARED_DIR=/music
+    user: "1000:1000"
+    volumes:
+      - <PATH_FOR_SLSKD_CONFIG>:/app            # slskd.yml lives here
+      - <YOUR_DOWNLOADS_FOLDER>:/downloads
+      - <YOUR_MUSIC_LIBRARY>:/music
+    restart: unless-stopped
+
+# and on the gluetun service add the port:
+#    ports:
+#      - 5030:5030     # slskd web UI / API

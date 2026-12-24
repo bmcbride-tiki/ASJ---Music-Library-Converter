@@ -1,0 +1,25 @@
+{
+ "queued": {
+  "fleetwood mac | go your own way": {
+   "user": "example_peer",
+   "file": "@@music\\Fleetwood Mac\\Rumours\\05 Go Your Own Way.mp3",
+   "at": 1798000000.0,
+   "status": "ok"
+  },
+  "tom petty | runnin down a dream": {
+   "user": "another_peer",
+   "file": "@@share\\Tom Petty\\1989 - Full Moon Fever\\04 - Runnin' Down a Dream.flac",
+   "at": 1798000100.0
+  }
+ },
+ "missing": {
+  "bill withers | lovely day": "failed downloads"
+ },
+ "tried": {
+  "bill withers | lovely day": [
+   "peer_a",
+   "peer_b",
+   "peer_c"
+  ]
+ }
+}

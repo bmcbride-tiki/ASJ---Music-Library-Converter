@@ -1,0 +1,14 @@
+{
+  "master": "library-master.json",
+  "playlists": "apple-playlists.json",
+  "library": "/data/music/library",
+  "soulseek_dir": "/data/music/library/Soulseek",
+  "m3u_dir": "/data/music/playlists",
+  "owner_uid": 1000,
+  "owner_gid": 1000,
+  "lidarr_url": "http://localhost:8686",
+  "lidarr_api_key": "PASTE_LIDARR_API_KEY",
+  "jellyfin_url": "http://localhost:8096",
+  "jellyfin_api_key": "PASTE_JELLYFIN_API_KEY",
+  "jellyfin_user": ""
+}

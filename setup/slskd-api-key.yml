@@ -1,0 +1,17 @@
+# Give slsk_fetch.py its own API key for slskd.
+#
+# 1. Make a random key (Linux):   head -c 32 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 40
+# 2. Add the block below to slskd.yml (in the folder mounted at /app).
+#    If slskd.yml already has an uncommented "web:" section, put "authentication:" inside it
+#    instead of adding a second "web:" - two "web:" keys make the file invalid.
+# 3. Restart slskd:   docker compose restart slskd
+# 4. Save the same key next to slsk_fetch.py:
+#        echo '<YOUR_RANDOM_KEY>' > .slskd_api_key && chmod 600 .slskd_api_key
+
+web:
+  authentication:
+    api_keys:
+      playlist:
+        key: <YOUR_RANDOM_KEY>
+        role: readwrite
+        cidr: 0.0.0.0/0,::/0     # narrow this to your LAN / docker network if you like

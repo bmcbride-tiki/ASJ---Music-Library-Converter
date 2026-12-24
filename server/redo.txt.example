@@ -1,0 +1,5 @@
+# redo.txt - one song per line as "Artist - Title" (exactly as in Apple Music).
+# Rename this file to redo.txt (or write to redo.txt). The running slsk_fetch.py reads it
+# within 2 minutes, empties it, and fetches each song again from a different peer.
+# Lines starting with # are ignored.
+Aqua - Barbie Girl
