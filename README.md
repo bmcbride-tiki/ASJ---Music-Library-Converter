@@ -1,16 +1,19 @@
 # ASJ---Music-Library-Converter
+
+Note: This is my first public project
+
 Transition from Apple Music to SoulSeek to Jellyfin through code &amp; automation
 # Apple Music → Soulseek → Lidarr → Jellyfin
 
 Turn your Apple Music playlists into a music library you own, organised the way Lidarr expects, with the same playlists rebuilt in Jellyfin. You can then play it on your phone much like the Apple Music app.
 
 ```
- Apple Music (web)          Soulseek network            Your server                     Your phone
- ─────────────────          ────────────────            ───────────                     ──────────
- apple_music_export.js ──►  slsk_fetch.py (via slskd) ──► slsk_organize.py ──► Lidarr      Finamp /
-   library-master.json        searches, scores, queues      tags + Artist/Album/   (covers,   Jellyfin app
-   apple-playlists.json       retries failed peers           Lidarr add/refresh    metadata)  ◄── Jellyfin
-                                                             Jellyfin playlists ──► Jellyfin ──┘
+ Apple Music (web)          Soulseek network            Your server                         Your phone
+ ─────────────────          ────────────────            ───────────                          ──────────
+ apple_music_export.js ──►  slsk_fetch.py (via slskd) ──► slsk_organize.py               ──► Lidarr Finamp /
+ library-master.json        searches, scores, queues      tags + Artist/Album/(covers,       Jellyfin app
+ apple-playlists.json       retries failed peers          Lidarr add/refresh metadata)   ◄── Jellyfin
+                                                          Jellyfin playlists             ──► Jellyfin ──┘
 ```
 
 > Only download music you are entitled to, and check the copyright rules where you live. Soulseek is a file-sharing network, and slskd shares your library folder with other users by default.
